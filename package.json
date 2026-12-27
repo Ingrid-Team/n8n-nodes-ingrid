@@ -1,0 +1,28 @@
+{
+  "name": "n8n-nodes-ingrid",
+  "version": "0.1.0",
+  "description": "Ingrid for n8n: be notified of what happens in your team (tasks, arrivals, departures, goals, news) and create tasks, post news or search in Ingrid.",
+  "keywords": ["n8n-community-node-package", "ingrid", "intranet", "hr", "tasks"],
+  "license": "MIT",
+  "homepage": "https://www.ingrid.team",
+  "author": { "name": "Alexandre ANZO, MMNL Group", "email": "support@ingrid.team" },
+  "repository": { "type": "git", "url": "git+https://github.com/ingrid-team/n8n-nodes-ingrid.git" },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').copyFileSync('nodes/Ingrid/ingrid.svg','dist/nodes/Ingrid/ingrid.svg')\"",
+    "prepublishOnly": "npm run build"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/IngridApi.credentials.js"],
+    "nodes": ["dist/nodes/Ingrid/Ingrid.node.js", "dist/nodes/Ingrid/IngridTrigger.node.js"]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
