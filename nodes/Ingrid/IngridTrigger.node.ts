@@ -11,7 +11,7 @@ export class IngridTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Ingrid Trigger',
 		name: 'ingridTrigger',
-		icon: 'file:ingrid.svg',
+		icon: { light: 'file:ingrid.svg', dark: 'file:ingrid.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',
@@ -30,17 +30,17 @@ export class IngridTrigger implements INodeType {
 				default: 'tache.creee',
 				description: 'Tasks are sent only when they belong to a project or a journey. Never the text of a message.',
 				options: [
+					{ name: 'A Departure Is Started', value: 'depart.lance' },
+					{ name: 'A Goal Is Reached', value: 'objectif.atteint' },
+					{ name: 'A Message Is Posted for the Whole Company', value: 'flow.publie' },
+					{ name: 'A Pulse Is Closed', value: 'pulse.clos' },
 					{ name: 'A Task Is Created', value: 'tache.creee' },
 					{ name: 'A Task Is Done', value: 'tache.faite' },
 					{ name: 'A Task Is Late', value: 'tache.retard' },
 					{ name: 'An Arrival Is Started', value: 'arrivee.lancee' },
-					{ name: 'A Departure Is Started', value: 'depart.lance' },
+					{ name: 'An Event Is Created for the Whole Company', value: 'evenement.cree' },
 					{ name: 'Someone Is Invited', value: 'personne.invitee' },
 					{ name: 'Someone Is Removed From the Team', value: 'personne.retiree' },
-					{ name: 'A Goal Is Reached', value: 'objectif.atteint' },
-					{ name: 'A Message Is Posted for the Whole Company', value: 'flow.publie' },
-					{ name: 'An Event Is Created for the Whole Company', value: 'evenement.cree' },
-					{ name: 'A Pulse Is Closed', value: 'pulse.clos' },
 				],
 			},
 		],
@@ -62,7 +62,12 @@ export class IngridTrigger implements INodeType {
 			async delete(this: IHookFunctions): Promise<boolean> {
 				const data = this.getWorkflowStaticData('node');
 				if (data.subscriptionId) {
-					try { await ingridRequest.call(this, 'DELETE', `/abonnements/${data.subscriptionId}`); } catch { /* already gone */ }
+					try {
+						await ingridRequest.call(this, 'DELETE', `/abonnements/${data.subscriptionId}`);
+					} catch (error) {
+						// The subscription may already be gone (key removed in Ingrid): say so in the logs and go on.
+						this.logger.warn(`Ingrid: could not remove subscription ${String(data.subscriptionId)}: ${(error as Error).message}`);
+					}
 				}
 				delete data.subscriptionId; delete data.signature; delete data.event;
 				return true;

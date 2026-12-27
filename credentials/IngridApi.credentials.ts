@@ -1,8 +1,9 @@
-import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, INodeProperties } from 'n8n-workflow';
+import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, Icon, INodeProperties } from 'n8n-workflow';
 
 export class IngridApi implements ICredentialType {
 	name = 'ingridApi';
 	displayName = 'Ingrid API';
+	icon: Icon = { light: 'file:ingrid.svg', dark: 'file:ingrid.dark.svg' };
 	documentationUrl = 'https://app.ingrid.team/aide/sync-api';
 	properties: INodeProperties[] = [
 		{
