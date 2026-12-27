@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-ingrid",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Ingrid for n8n: be notified of what happens in your team (tasks, arrivals, departures, goals, news) and create tasks, post news or search in Ingrid.",
   "keywords": [
     "n8n-community-node-package",
